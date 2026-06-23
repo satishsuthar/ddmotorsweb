@@ -61,6 +61,23 @@ let webpackConfig = {
 };
 
 webpackConfig.devServer = (devServerConfig) => {
+  // webpack-dev-server v5 compatibility: react-scripts 5 still injects the
+  // deprecated onBeforeSetupMiddleware / onAfterSetupMiddleware hooks which fail
+  // WDS5 schema validation. Remove them (visual-edits provides setupMiddlewares).
+  delete devServerConfig.onBeforeSetupMiddleware;
+  delete devServerConfig.onAfterSetupMiddleware;
+
+  // WDS5 renamed `https` -> `server`. Convert/strip it.
+  if (devServerConfig.https !== undefined) {
+    if (devServerConfig.https) {
+      devServerConfig.server = {
+        type: "https",
+        options: typeof devServerConfig.https === "object" ? devServerConfig.https : {},
+      };
+    }
+    delete devServerConfig.https;
+  }
+
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
     const originalSetupMiddlewares = devServerConfig.setupMiddlewares;
