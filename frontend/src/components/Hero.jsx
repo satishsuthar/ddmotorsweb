@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, ShieldCheck, Star } from "lucide-react";
 import { BRAND, MEDIA } from "../data/site";
 import { scrollToId } from "./SmoothScroll";
+import { GearSpin } from "./Gears";
 
 const easeOut = [0.22, 1, 0.36, 1];
 
@@ -48,6 +49,30 @@ export default function Hero() {
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-ink via-transparent to-ink/30" />
       <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_78%_45%,rgba(26,86,219,0.28),transparent_60%)]" />
       <div className="absolute inset-0 z-[1] bg-grid opacity-20 mask-fade-y" />
+
+      <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+        {[0, 1, 2, 3].map((i) => (
+          <motion.span
+            key={i}
+            className="absolute h-px w-1/3 bg-gradient-to-r from-transparent via-brand-light/70 to-transparent"
+            style={{ top: `${22 + i * 16}%` }}
+            initial={{ x: "-120%", opacity: 0 }}
+            animate={{ x: ["-120%", "260%"], opacity: [0, 1, 0] }}
+            transition={{
+              duration: 2.4,
+              repeat: Infinity,
+              delay: i * 0.7 + 1.2,
+              ease: "easeIn",
+            }}
+          />
+        ))}
+      </div>
+
+      <GearSpin
+        size={460}
+        duration={44}
+        className="absolute -left-40 -top-24 z-[2] text-white/5 hidden lg:block"
+      />
 
       <motion.div
         style={{ y: contentY }}
@@ -110,7 +135,7 @@ export default function Hero() {
           <button
             data-testid="hero-book-btn"
             onClick={() => scrollToId("contact")}
-            className="group relative px-8 py-4 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow overflow-hidden"
+            className="shine group relative px-8 py-4 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow overflow-hidden"
           >
             <span className="relative z-10">Book a Service</span>
           </button>

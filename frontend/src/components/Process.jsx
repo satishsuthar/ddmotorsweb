@@ -1,7 +1,9 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { Car } from "lucide-react";
 import { PROCESS } from "../data/site";
 import { Reveal, Overline } from "./Reveal";
+import { GearSpin } from "./Gears";
 
 export default function Process() {
   const ref = useRef(null);
@@ -10,6 +12,7 @@ export default function Process() {
     offset: ["start 65%", "end 60%"],
   });
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const carTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section id="process" data-testid="process-section" className="relative py-24 sm:py-32">
@@ -28,6 +31,22 @@ export default function Process() {
             style={{ scaleY: lineScale }}
             className="absolute left-[27px] md:left-1/2 top-2 bottom-2 w-px bg-gradient-to-b from-brand-light to-brand origin-top md:-translate-x-px shadow-[0_0_14px_rgba(26,86,219,0.7)]"
           />
+
+          <GearSpin
+            size={300}
+            duration={50}
+            className="pointer-events-none absolute -right-10 -top-10 z-0 text-white/[0.03] hidden lg:block"
+          />
+
+          <motion.div
+            style={{ top: carTop }}
+            className="absolute left-[27px] md:left-1/2 -translate-x-1/2 z-20"
+            data-testid="process-driver"
+          >
+            <span className="grid place-items-center h-9 w-9 rounded-full bg-brand text-white shadow-glow ring-4 ring-brand/20">
+              <Car className="h-5 w-5" />
+            </span>
+          </motion.div>
 
           <div className="space-y-10 md:space-y-0">
             {PROCESS.map((p, i) => {

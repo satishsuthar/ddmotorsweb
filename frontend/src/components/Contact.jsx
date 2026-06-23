@@ -4,6 +4,7 @@ import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from "lucide-re
 import { toast } from "sonner";
 import { CONTACT } from "../data/site";
 import { Reveal, Overline } from "./Reveal";
+import { GearSpin } from "./Gears";
 
 const SERVICE_OPTIONS = [
   "General Servicing",
@@ -37,6 +38,12 @@ export default function Contact() {
   return (
     <section id="contact" data-testid="contact-section" className="relative py-24 sm:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(26,86,219,0.16),transparent_55%)]" />
+      <GearSpin
+        size={440}
+        duration={60}
+        reverse
+        className="pointer-events-none absolute -left-32 bottom-4 z-0 text-white/[0.03] hidden lg:block"
+      />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16">
         <div>
           <Reveal>
@@ -155,7 +162,7 @@ export default function Contact() {
               <button
                 type="submit"
                 data-testid="contact-submit-btn"
-                className="group w-full flex items-center justify-center gap-2 py-4 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow"
+                className="shine relative overflow-hidden group w-full flex items-center justify-center gap-2 py-4 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow"
               >
                 Request Callback
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />

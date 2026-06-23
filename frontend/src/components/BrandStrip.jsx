@@ -1,4 +1,5 @@
 import Marquee from "react-fast-marquee";
+import { Cog } from "lucide-react";
 import { BRANDS } from "../data/site";
 
 export default function BrandStrip() {
@@ -14,11 +15,11 @@ export default function BrandStrip() {
       </div>
       <Marquee speed={42} gradient={false} pauseOnHover className="mask-fade-x">
         {BRANDS.map((b) => (
-          <span
-            key={b}
-            className="font-display text-xl sm:text-2xl font-medium text-slate-500 hover:text-white transition-colors duration-300 mx-9"
-          >
-            {b}
+          <span key={b} className="inline-flex items-center gap-9 mx-9">
+            <span className="font-display text-xl sm:text-2xl font-medium text-slate-500 hover:text-white transition-colors duration-300">
+              {b}
+            </span>
+            <Cog className="h-4 w-4 text-brand/50 animate-spin-slow" />
           </span>
         ))}
       </Marquee>

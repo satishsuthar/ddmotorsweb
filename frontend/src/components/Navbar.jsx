@@ -78,7 +78,7 @@ export default function Navbar() {
             <button
               data-testid="navbar-book-btn"
               onClick={() => go("contact")}
-              className="relative px-6 py-3 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow"
+              className="shine relative overflow-hidden px-6 py-3 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow"
             >
               Book a Service
             </button>

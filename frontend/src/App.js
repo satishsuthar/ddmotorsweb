@@ -1,6 +1,7 @@
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import BrandStrip from "@/components/BrandStrip";
@@ -18,6 +19,7 @@ function App() {
     <SmoothScroll>
       <div className="App grain relative min-h-screen bg-ink text-white">
         <Navbar />
+        <ScrollProgress />
         <main>
           <Hero />
           <BrandStrip />

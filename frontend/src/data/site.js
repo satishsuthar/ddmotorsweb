@@ -57,10 +57,10 @@ export const SERVICES = [
 ];
 
 export const STATS = [
-  { value: 12, suffix: "+", label: "Years of Trust" },
-  { value: 25000, suffix: "+", label: "Cars Serviced" },
-  { value: 30, suffix: "+", label: "Master Technicians" },
-  { value: 4.9, suffix: "", label: "Avg. Customer Rating", decimals: 1 },
+  { value: 12, suffix: "+", label: "Years of Trust", pct: 0.6 },
+  { value: 25000, suffix: "+", label: "Cars Serviced", pct: 0.9 },
+  { value: 30, suffix: "+", label: "Master Technicians", pct: 0.75 },
+  { value: 4.9, suffix: "", label: "Avg. Customer Rating", decimals: 1, pct: 0.98 },
 ];
 
 export const PROCESS = [

@@ -68,7 +68,7 @@ export default function WhyUs() {
             <button
               data-testid="why-cta-btn"
               onClick={() => scrollToId("contact")}
-              className="mt-10 group inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow"
+              className="shine relative overflow-hidden mt-10 group inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold text-white bg-brand hover:bg-brand-light transition-colors duration-300 shadow-glow"
             >
               Get a free estimate
               <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
