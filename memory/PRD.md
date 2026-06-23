@@ -49,6 +49,13 @@ upgraded and the whole site themed around its look & feel.
   WhatsApp/call), Footer (links, socials, giant brand wordmark, back-to-top).
 - Verified by testing agent: 100% frontend pass, 0 console errors, desktop + mobile.
 
+## Enhanced (2026-06-23 — animation pass)
+- Added heavy automotive-themed motion: tachometer scroll-progress bar, hero speed-line
+  streaks + rotating gear watermark, dashboard RPM-gauge stat counters, a car that drives
+  down the process timeline, 3D-tilt + headlight-sweep service cards, spinning gears in the
+  brand marquee, rotating gear accents (process/contact), and shine sweeps on all CTAs.
+- Re-verified by testing agent: 100% pass, zero regressions, zero console errors.
+
 ## Backlog / Future (P1/P2)
 - P1: Wire the contact form to a real backend (FastAPI + MongoDB) to capture enquiries
   + email/WhatsApp notifications (currently client-side only by user choice).
