@@ -1,0 +1,127 @@
+{
+  "theme": {
+    "archetype": "5 - Luxury (Industrial/Automotive)",
+    "mode": "dark",
+    "description": "High-end, cinematic, moody aesthetic focused on metallic royal blue, chrome/silver, and deep charcoal/black. The vibe is premium automotive detailing and engineering excellence."
+  },
+  "colors": {
+    "background": "#050507",
+    "surface": "#0C0C10",
+    "surface_glass": "rgba(18, 18, 24, 0.6)",
+    "primary": "#1A56DB",
+    "primary_glow": "rgba(26, 86, 219, 0.5)",
+    "accent_chrome": "#E2E8F0",
+    "text_main": "#FFFFFF",
+    "text_muted": "#94A3B8",
+    "border": "rgba(255, 255, 255, 0.1)"
+  },
+  "typography": {
+    "headings": {
+      "family": "Clash Display, sans-serif",
+      "weights": ["400", "600", "700"],
+      "styles": "tracking-tight, uppercase for super-headings"
+    },
+    "body": {
+      "family": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"]
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter",
+      "h2": "text-4xl sm:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl sm:text-3xl font-medium",
+      "body": "text-base sm:text-lg text-slate-300",
+      "overline": "text-xs font-bold tracking-[0.3em] uppercase text-blue-500"
+    }
+  },
+  "spacing": {
+    "section": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "grid_gap": "gap-8 lg:gap-12"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-blue-600 hover:bg-blue-500 text-white rounded-none px-8 py-4 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(26,86,219,0.4)] hover:shadow-[0_0_30px_rgba(26,86,219,0.6)]",
+      "secondary": "bg-transparent border border-white/20 hover:border-white/50 text-white rounded-none px-8 py-4 font-medium transition-all duration-300 backdrop-blur-md"
+    },
+    "cards": {
+      "service": "bg-white/5 border border-white/10 p-8 backdrop-blur-sm hover:border-blue-500/50 transition-colors duration-500 group relative overflow-hidden"
+    },
+    "surfaces": {
+      "glassmorphism": "bg-[#0C0C10]/70 backdrop-blur-xl border-b border-white/10 saturate-150"
+    }
+  },
+  "layout": [
+    {
+      "section": "Header/Navigation",
+      "description": "Sticky crystal glass nav. Logo on left, links in center, primary CTA on right.",
+      "components": ["glassmorphism surface", "button_primary"]
+    },
+    {
+      "section": "Hero",
+      "description": "Cinematic full-screen height. Dark background, large typography in Chrome/Silver gradients. Overlay: bg-black/50 to bg-black/70 gradient from bottom. A stunning metallic blue sports car in the background.",
+      "features": ["Parallax scrolling background", "Staggered text reveal for H1", "Floating scroll indicator down"]
+    },
+    {
+      "section": "Stats & Trust",
+      "description": "A glowing, overlapping bento-grid style section showing years, cars serviced, master technicians.",
+      "layout": "Mode A: Tetris Grid. Wide gaps. Asymmetric.",
+      "features": ["Number counters on scroll", "Subtle neon blue backglows"]
+    },
+    {
+      "section": "Services",
+      "description": "Grid of services: general servicing, premium detailing, wash, tyres/batteries.",
+      "layout": "2x2 grid or staggered masonry.",
+      "components": ["service_cards", "Lucide icons (large, stroke-1, blue-400)"]
+    },
+    {
+      "section": "Process / How it Works",
+      "description": "Vertical timeline with animated chrome nodes connecting the steps.",
+      "features": ["Scroll-triggered path drawing (Framer Motion)"]
+    },
+    {
+      "section": "Gallery / Showcase",
+      "description": "Horizontal scrolling section showing close-up details of cars and engines.",
+      "features": ["Horizontal scroll tied to vertical scroll (Framer Motion useScroll)"]
+    },
+    {
+      "section": "Testimonials",
+      "description": "Sleek, minimal auto-scrolling marquee of customer quotes.",
+      "features": ["react-fast-marquee with low contrast, elegant typography"]
+    },
+    {
+      "section": "Contact & Footer",
+      "description": "Massive text 'DD MOTORS' at the bottom. Grid showing location details, map placeholder, hours, and contact info.",
+      "features": ["Text size 10vw for footer brand name", "Darkest background"]
+    }
+  ],
+  "animations": {
+    "engine": "framer-motion",
+    "scrolling": "lenis (smooth scroll)",
+    "patterns": [
+      "Staggered text reveals on headings (y: 20, opacity: 0 -> 1)",
+      "Image parallax on scroll (y: -20% to 20%)",
+      "Card hover effects (subtle scale 1.02, border glow)",
+      "Section entrance fades"
+    ]
+  },
+  "media": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1614540681890-13f2536d5fba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBzcG9ydHMlMjBjYXIlMjBkYXJrJTIwYmx1ZSUyMG1ldGFsbGljfGVufDB8fHx8MTc4MjE4ODkyMXww&ixlib=rb-4.1.0&q=85",
+      "service_detailing": "https://images.unsplash.com/photo-1775687902923-f5bf682915ce?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwzfHxjYXIlMjBkZXRhaWxpbmclMjBnYXJhZ2UlMjBsaWdodGluZ3xlbnwwfHx8fDE3ODIxODg5MjB8MA&ixlib=rb-4.1.0&q=85",
+      "service_engine": "https://images.pexels.com/photos/4315574/pexels-photo-4315574.jpeg",
+      "gallery_1": "https://images.unsplash.com/photo-1653163046541-44895930523f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBzcG9ydHMlMjBjYXIlMjBkYXJrJTIwYmx1ZSUyMG1ldGFsbGljfGVufDB8fHx8MTc4MjE4ODkyMXww&ixlib=rb-4.1.0&q=85",
+      "gallery_2": "https://images.unsplash.com/photo-1429772011165-0c2e054367b8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxjYXIlMjBtZWNoYW5pYyUyMGVuZ2luZSUyMGNsb3NlJTIwdXB8ZW58MHx8fHwxNzgyMTg4OTI2fDA&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use standard Tailwind CSS classes. Update tailwind.config.js to include Clash Display and Outfit font families.",
+    "Implement Lenis for smooth scrolling in the main App/Layout component.",
+    "Rely heavily on framer-motion for jaw-dropping entrance animations.",
+    "For the hero, use a heavy gradient overlay so text is readable over the car image. E.g. bg-gradient-to-t from-[#050507] via-[#050507]/80 to-transparent.",
+    "Do NOT use 'Inter' font.",
+    "Add 'data-testid' to all buttons and interactive elements for testing.",
+    "All components should be pure React/Tailwind/Framer Motion. Do not use generic card components; build custom, sleek, border-glowing cards.",
+    "Include Lucide React icons for the services section.",
+    "Contact section is a placeholder UI; no backend needed, just look premium."
+  ]
+}
